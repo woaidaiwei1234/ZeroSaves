@@ -86,6 +86,54 @@ export function detectGameByFilename(fileName: string): GameEntry | null {
   if (lower.includes('manualsave_') || lower.includes('checkpoint_')) {
     return GAMES_CATALOG.find((g) => g.id === 'witcher-3') ?? null;
   }
+  if (lower.endsWith('.ess')) {
+    return GAMES_CATALOG.find((g) => g.id === 'skyrim-se') ?? null;
+  }
+  if (lower.endsWith('.fos')) {
+    return GAMES_CATALOG.find((g) => g.id === 'fallout-4') ?? null;
+  }
+  if (lower.endsWith('.sfs')) {
+    return GAMES_CATALOG.find((g) => g.id === 'starfield') ?? null;
+  }
+  if (lower.includes('ff7remake')) {
+    return GAMES_CATALOG.find((g) => g.id === 'ff7-remake') ?? null;
+  }
+  if (lower === 'data.dat') {
+    return GAMES_CATALOG.find((g) => g.id === 'persona-5-royal') ?? null;
+  }
+  if (lower.includes('savedata1000')) {
+    return GAMES_CATALOG.find((g) => g.id === 'monster-hunter-world') ?? null;
+  }
+  if (lower.endsWith('.jkr')) {
+    return GAMES_CATALOG.find((g) => g.id === 'balatro') ?? null;
+  }
+  if (lower.endsWith('.rws')) {
+    return GAMES_CATALOG.find((g) => g.id === 'rimworld') ?? null;
+  }
+  if (lower.endsWith('.dsv')) {
+    return GAMES_CATALOG.find((g) => g.id === 'dyson-sphere-program') ?? null;
+  }
+  if (lower.endsWith('.srm')) {
+    return GAMES_CATALOG.find((g) => g.id === 'retropie-classics') ?? null;
+  }
+  if (lower.includes('file1.bin')) {
+    return GAMES_CATALOG.find((g) => g.id === 'mario-odyssey') ?? null;
+  }
+  if (lower.includes('new_save.xml')) {
+    return GAMES_CATALOG.find((g) => g.id === 'risk-of-rain-2') ?? null;
+  }
+  if (lower.includes('ac60000')) {
+    return GAMES_CATALOG.find((g) => g.id === 'armored-core-6') ?? null;
+  }
+  if (lower.includes('draks0005')) {
+    return GAMES_CATALOG.find((g) => g.id === 'dark-souls-1') ?? null;
+  }
+  if (lower.includes('decr_savedata')) {
+    return GAMES_CATALOG.find((g) => g.id === 'nioh-2') ?? null;
+  }
+  if (lower.endsWith('.autosave')) {
+    return GAMES_CATALOG.find((g) => g.id === 'slay-the-spire') ?? null;
+  }
   return null;
 }
 

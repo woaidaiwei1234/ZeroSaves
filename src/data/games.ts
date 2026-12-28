@@ -1,6 +1,7 @@
 import type { GameEntry } from '../types/saves';
+import { EXTRA_GAMES_CATALOG } from './games-extra';
 
-export const GAMES_CATALOG: GameEntry[] = [
+const CORE_GAMES_CATALOG: GameEntry[] = [
   {
     id: 'black-myth-wukong',
     titleZh: '黑神话：悟空',
@@ -448,3 +449,5 @@ export const GAMES_CATALOG: GameEntry[] = [
     summaryEn: 'Direct Emerald .sav & savedata.bin files paired with 873-star PKHeX Mobile & Everywhere.',
   },
 ];
+
+export const GAMES_CATALOG: GameEntry[] = [...CORE_GAMES_CATALOG, ...EXTRA_GAMES_CATALOG];

@@ -11,7 +11,7 @@ import {
 describe('Game & Save Catalog Integrity', () => {
   it('contains unique game IDs and complete verified metadata', () => {
     const ids = new Set<string>();
-    expect(GAMES_CATALOG.length).toBeGreaterThanOrEqual(20);
+    expect(GAMES_CATALOG.length).toBeGreaterThanOrEqual(60);
     for (const g of GAMES_CATALOG) {
       expect(ids.has(g.id)).toBe(false);
       ids.add(g.id);
@@ -24,7 +24,7 @@ describe('Game & Save Catalog Integrity', () => {
   it('links every network save to a valid game with valid URLs and unique IDs', () => {
     const gameIds = new Set(GAMES_CATALOG.map((g) => g.id));
     const saveIds = new Set<string>();
-    expect(NETWORK_SAVES.length).toBeGreaterThanOrEqual(40);
+    expect(NETWORK_SAVES.length).toBeGreaterThanOrEqual(90);
 
     for (const s of NETWORK_SAVES) {
       expect(saveIds.has(s.id)).toBe(false);

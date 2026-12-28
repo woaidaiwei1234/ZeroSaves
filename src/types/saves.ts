@@ -1,8 +1,10 @@
 export type GameGenre =
   | 'soulslike'
   | 'openworld'
+  | 'jrpg'
   | 'indie'
   | 'sandbox'
+  | 'strategy'
   | 'nintendo'
   | 'action';
 

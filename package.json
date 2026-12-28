@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "collect": "node scripts/collect-saves.mjs"
+    "collect": "node scripts/collect-saves.mjs",
+    "verify": "node scripts/verify-downloads.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

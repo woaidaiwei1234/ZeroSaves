@@ -3,65 +3,45 @@
 # ZeroSaves · 零之游戏存档库
 
 **全网游戏存档聚合平台、按游戏分类直链下载库与本地 SHA-256 存档保险箱。**<br>
-融合 Modrinth / Hydra Launcher / Heroic Games Launcher 设计语言，收录 24 款热门 PC 与主机大作的真实公开存档、单文件直链、官方路径指南与一键备份命令。
+融合 Modrinth / Hydra Launcher / Heroic Games Launcher 设计语言，收录 **62 款热门 PC 与主机大作**、**96 条核验存档与高星工具**、**157 个实测可下载直链（80 原始单文件 + 77 ZIP 整包）**。
 
 [在线体验 (GitHub Pages)](https://woaidaiwei1234.github.io/ZeroSaves/) · [English](README.en.md) · [MIT License](LICENSE)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/media/discover-dark.png">
-  <img src="docs/media/discover-light.png" width="980" alt="ZeroSaves 零之游戏存档库 — 探索大厅与热门游戏封面墙">
+  <img src="docs/media/discover-light.png" width="980" alt="ZeroSaves 零之游戏存档库 — 探索大厅与 62 款热门游戏封面墙">
 </picture>
 
 </div>
 
 ## 核心亮点
 
-- **真实网络存档聚合（按 24 款热门游戏精细分类）**：涵盖魂系动作、开放世界 RPG、独立/类银河战士、沙盒生存建造、任天堂主机经典与动作恐怖 6 大品类；所有 GitHub 公开仓库均经 API 核验文件树，支持**打包下载 ZIP** 或展开清单**点击单个 `.sav / .dat / .lsv / .celeste / .wld` 文件秒下**。
+- **62 款游戏 · 157 个实测可下载直链**：覆盖魂系动作、开放世界 RPG、JRPG 与剧情大作、独立/肉鸽动作、沙盒生存建造、工业自动化与策略、任天堂与怀旧主机、恐怖与射击动作 **8 大品类**；所有直链单文件（`.sav / .dat / .lsv / .celeste / .ess / .wld / .bin / .srm / .xml`）与 GitHub ZIP 整包均经过 `npm run verify` 真实 HTTP 字节流与 PKZIP 魔数头校验（157/157 零失败）。
 - **高星开源 UI 设计语言**：参考 GitHub 高热游戏平台（**Hydra Launcher** 电影级封面海报墙与 Spotlight 横幅、**Modrinth** 高可读性资源卡片与筛选栏、**Heroic** 侧栏导航、**Raycast / GitHub** `Ctrl + K` 全局指令检索），内置暗黑黑曜石与浅色极简双主题 + 中英双语切换。
-- **官方存档目录与一键安全备份助手**：每个游戏详情页均提供经 PCGamingWiki 核实的 **Windows / Steam / Steam Deck (Linux)** 精准存档目录、是否绑定 SteamID / 需重签提示，以及**一键复制 PowerShell 安全备份命令**（自动按时间戳压缩备份到桌面再替换，杜绝丢档）。
-- **本地存档保险箱（IndexedDB 离线持久化）**：直接把电脑里的本地存档拖进网页，**自动根据文件名识别所属游戏**（如 `ER0000.sl2`、`ArchiveSaveFile.5.sav`、`user1.dat`、`HonourMode.lsv`、`0.celeste`），实时计算 **SHA-256 校验值**并离线持久化存储在浏览器本地，随时分类查找与下载取回。
-- **全网存档实时采集器**：前端内置 GitHub Public API 实时抓取表单，粘贴任意公开游戏存档仓库链接即可自动提取星标、分支与可直链下载的存档文件清单；仓库同时附带 CLI 脚本 `npm run collect` 用于批量刷新目录元数据。
+- **官方存档目录与一键安全备份助手**：每款游戏详情页提供经 PCGamingWiki 核实的 **Windows / Steam / Steam Deck (Linux)** 精准存档路径、SteamID 绑定重签提醒，以及**一键复制 PowerShell 安全备份命令**。
+- **本地存档保险箱（IndexedDB 离线持久化）**：拖入电脑里的本地存档即可按文件名自动识别所属游戏、实时计算 **SHA-256 校验值** 并离线归档在本地浏览器，绝不上传第三方服务器。
+- **全网存档实时采集与链接探活**：前端支持粘贴任意公开 GitHub 存档仓库实时调用 API 抓取直链，并附带 `npm run collect` 批量采集脚本与 `npm run verify` 真下载探活脚本。
 
 ## 界面预览
 
-| 游戏专属详情页（黑神话：悟空 · 150 个全 Boss 独立直链存档） | 全网存档流 & 本地 SHA-256 存档保险箱 |
+| 游戏专属详情页（黑神话：悟空 · 150 个全 Boss 独立直链存档） | 全网存档流（直链可玩存档优先排序） |
 | --- | --- |
 | [![游戏详情与路径助手](docs/media/game-detail.png)](docs/media/game-detail.png) | [![全网存档筛选流](docs/media/all-saves.png)](docs/media/all-saves.png) |
 
-## 已收录游戏矩阵（24 款 · 40+ 核验存档与高星工具）
+## 已收录游戏矩阵（62 款 · 8 大品类）
 
-| 品类 | 收录游戏 |
+| 品类 | 收录代表游戏 |
 | --- | --- |
-| **魂系动作** | 黑神话：悟空（150 Boss 节点 + 六周目全档）、艾尔登法环（100+ 构筑 + 565★ SteamID 迁移器）、只狼：影逝二度、黑暗之魂 III、匹诺曹的谎言 |
-| **开放世界 RPG** | 赛博朋克 2077、博德之门 3（荣誉模式双 `.lsv` 直链）、巫师 3：狂猎（8 节点 `.sav` 直链）、荒野大镖客：救赎 2（12 文件 `SRDR30000`）、侠盗猎车手 V |
-| **独立 / 平台动作** | 空洞骑士：丝之歌（107% 全收集 `dlc-107.dat` 直链）、空洞骑士（349★ 编辑器 + 112% 查漏）、蔚蓝（71 文件 `.celeste` 存档包）、茶杯头（3 槽位 `.sav` 直链）、黑帝斯 |
-| **沙盒生存建造** | 星露谷物语、泰拉瑞亚（`.wld` 世界 + `.plr` 角色直链）、幻兽帕鲁（867★/838★ 工具套件）、我的世界（樱花谷 164 文件大型生存世界）、深海迷航（815 文件 `slot0000` 基地档） |
-| **任天堂主机经典** | 塞尔达传说：旷野之息（100% 53 文件大师档 + 433★ Switch↔Cemu 转换器）、塞尔达传说：王国之泪（26 文件全槽位 `progress.sav`）、宝可梦系列（绿宝石 `emerald.sav` + 873★ PKHeX） |
-| **恐怖与射击动作** | 生化危机 4 重制版（专业 S+ 猫耳 / 无限弹药专区） |
+| **魂系动作 (12)** | 黑神话：悟空（150 Boss 节点 + 六周目）、艾尔登法环（100+ 构筑 + 565★ 迁移器）、只狼、黑暗之魂 1/2/3、装甲核心 VI、仁王 2、匹诺曹的谎言、怪物猎人：世界 / 崛起 / 荒野 |
+| **开放世界 RPG (11)** | 赛博朋克 2077、博德之门 3（荣誉模式双 `.lsv`）、对马岛之魂（15 文件 `.sav`）、上古卷轴 V：天际（4 套 `.ess`）、巫师 3（8 节点 `.sav`）、荒野大镖客 2、GTA V、霍格沃茨之遗、天国：拯救 II、辐射 4、星空 |
+| **JRPG 与剧情大作 (5)** | 最终幻想 VII 重制版（本体+尤菲篇双 9.4MB `.sav`）、女神异闻录 5 皇家版（8 槽位 `DATA.DAT`）、尼尔：机械纪元、光与影：33 号远征队、暗喻幻想 |
+| **独立 / 肉鸽动作 (12)** | 空洞骑士：丝之歌（107% `dlc-107.dat`）、空洞骑士、黑帝斯 I / II（2026 `Profile1.sav`）、雨中冒险 2（100% `new_save.xml`）、蔚蓝（71 文件 `.celeste`）、茶杯头、杀戮尖塔、小丑牌、以撒的结合、吸血鬼幸存者、奥日与萤火意志 |
+| **沙盒生存建造 (5)** | 我的世界（樱花谷 164 文件世界）、星露谷物语、泰拉瑞亚（`.wld`/`.plr`）、幻兽帕鲁（867★/838★ 工具）、深海迷航（815 文件基地档） |
+| **工业自动化与策略 (4)** | 异星工厂（8.7MB/44.8MB 基地 + 蓝图直链）、幸福工厂（305★ 编辑器）、环世界（282★ 编辑器）、戴森球计划 |
+| **任天堂与怀旧主机 (7)** | 超级马力欧：奥德赛（全 17 王国 `File1.bin`）、塞尔达：旷野之息（100% 53 文件）、塞尔达：王国之泪（26 文件 `progress.sav`）、集合啦！动物森友会（1274★ NHSE）、异度神剑 3、宝可梦系列（绿宝石 `.sav`）、怀旧主机 390 款全解锁 `.srm` 合集 |
+| **恐怖与射击动作 (6)** | 毁灭战士：永恒（`GAME-AUTOSAVE0` + 71★ 管理器）、生化危机 2/4/8、战神 (2018)、寂静岭 2 重制版 |
 
-## 架构概览
-
-```text
-ZeroSaves/
-├── scripts/
-│   └── collect-saves.mjs   # GitHub 公开仓库批量元数据采集脚本 (npm run collect)
-├── src/
-│   ├── data/
-│   │   ├── games.ts        # 24 款游戏元信息、官方存档路径与 Steam AppID
-│   │   └── saves.ts        # 核验网络存档目录（含 GitHub Raw/ZIP 直链清单）
-│   ├── components/
-│   │   ├── GamePoster.tsx      # Steam 官方高清海报 + 几何艺术兜底封面
-│   │   ├── SaveCard.tsx        # Modrinth 风格高可读性资源卡片 & 可展开 Raw 文件抽屉
-│   │   ├── GameDetailView.tsx  # 游戏专属详情、路径复制 & PowerShell 安全备份生成器
-│   │   ├── LocalVaultView.tsx  # IndexedDB 离线本地存档保险箱 + SHA-256 校验
-│   │   ├── CollectorView.tsx   # GitHub API 实时抓取器 & PR JSON 导出
-│   │   └── CommandPalette.tsx  # Ctrl+K 全局瞬搜指令面板
-│   └── utils/              # IndexedDB 封装、文件名自动归类引擎、双语词典
-└── tests/
-    └── catalog.test.ts     # 目录外键完整性、URL 校验、文件名识别与备份命令单测
-```
-
-## 本地开发与自动采集
+## 本地开发、采集与下载核验
 
 需要 Node.js 20+：
 
@@ -69,13 +49,14 @@ ZeroSaves/
 npm install
 npm run dev        # 启动本地开发服务器
 npm run typecheck  # TypeScript 严格类型检查
-npm test           # 运行目录完整性与工具函数单元测试 (Vitest)
+npm test           # 运行目录完整性、URL 与文件名自动识别单测 (Vitest)
+npm run verify     # 对全站全部直链单文件与 ZIP 包发起真实 HTTP 字节流与 PKZIP 头核验
 npm run build      # 构建静态产物至 dist/
 npm run collect    # 调用 GitHub API 刷新收录仓库的最新星标与更新日期
 ```
 
 > [!NOTE]
-> 所有外部存档与开源工具均保留原作者署名与源站直链，本站不重新分发受版权限制的第三方二进制文件；使用任何社区存档前请务必先备份你的本地原档。
+> 所有外部存档与开源工具均保留原作者署名与源站直链；下载与使用任何社区存档前请务必使用内置的 PowerShell 备份命令或本地保险箱备份你的原档。
 
 ---
 

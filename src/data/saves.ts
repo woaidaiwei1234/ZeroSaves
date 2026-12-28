@@ -1,10 +1,11 @@
 import type { NetworkSaveEntry } from '../types/saves';
+import { EXTRA_NETWORK_SAVES } from './saves-extra';
 
 /**
  * Curated & API-verified collection of real public game save archives, direct-download GitHub save files,
  * community save directories, and top-starred open-source save managers/copiers.
  */
-export const NETWORK_SAVES: NetworkSaveEntry[] = [
+const CORE_NETWORK_SAVES: NetworkSaveEntry[] = [
   // ==================== 1. BLACK MYTH: WUKONG ====================
   {
     id: 'bmw-all-bosses-150',
@@ -1311,7 +1312,7 @@ export const NETWORK_SAVES: NetworkSaveEntry[] = [
     sizeLabel: 'Open Source',
     updatedAt: '2026-03-04',
     sourceUrl: 'https://github.com/Museus/HadesSaveManager',
-    directZipUrl: 'https://github.com/Museus/HadesSaveManager/archive/refs/heads/main.zip',
+    directZipUrl: 'https://github.com/Museus/HadesSaveManager/archive/refs/heads/master.zip',
     tags: ['高热度练习', '快照切换'],
     verified: true,
   },
@@ -1393,3 +1394,5 @@ export const NETWORK_SAVES: NetworkSaveEntry[] = [
     verified: true,
   },
 ];
+
+export const NETWORK_SAVES: NetworkSaveEntry[] = [...CORE_NETWORK_SAVES, ...EXTRA_NETWORK_SAVES];

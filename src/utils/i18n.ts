@@ -5,10 +5,12 @@ export type Locale = 'zh' | 'en';
 export const GENRE_LABELS: Record<GameGenre, { zh: string; en: string }> = {
   soulslike: { zh: '魂系动作', en: 'Soulslike & Action' },
   openworld: { zh: '开放世界 RPG', en: 'Open-World RPG' },
-  indie: { zh: '独立 / 平台动作', en: 'Indie & Metroidvania' },
+  jrpg: { zh: 'JRPG 与剧情大作', en: 'JRPG & Narrative' },
+  indie: { zh: '独立 / 肉鸽动作', en: 'Indie & Roguelike' },
   sandbox: { zh: '沙盒生存建造', en: 'Sandbox & Survival' },
-  nintendo: { zh: '任天堂主机经典', en: 'Nintendo Classics' },
-  action: { zh: '恐怖与射击动作', en: 'Survival Horror' },
+  strategy: { zh: '工业自动化与策略', en: 'Factory & Strategy' },
+  nintendo: { zh: '任天堂与怀旧主机', en: 'Nintendo & Retro' },
+  action: { zh: '恐怖与射击动作', en: 'Horror & Shooter' },
 };
 
 export const CATEGORY_LABELS: Record<SaveCategory, { zh: string; en: string; color: string }> = {
